@@ -2,480 +2,237 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0c">
+  <meta name="description" content="Меню АУРА — Lounge, Hookah, Bar">
   <title>АУРА — Lounge • Hookah • Bar</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23090a0c'/><path d='M9 24 16 8l7 16M12 18h8' fill='none' stroke='%23a99b8d' stroke-width='2'/></svg>">
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
+      color-scheme: dark;
       --bg: #090a0c;
-      --card: #15171a;
-      --card2: #1b1d20;
+      --card: #17191c;
+      --line: #24262a;
       --text: #e4e0db;
-      --soft: #c4beb7;
-      --muted: #817b75;
+      --muted: #979089;
       --accent: #a99b8d;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
     body {
-      background:
-        radial-gradient(circle at 20% 10%, #1a1c20 0%, transparent 30%),
-        radial-gradient(circle at 80% 40%, #15171a 0%, transparent 35%),
-        var(--bg);
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 24px 18px 90px;
+      background: var(--bg);
       color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      min-height: 100vh;
+      font: 16px/1.35 Arial, Helvetica, sans-serif;
     }
 
-    .container {
-      width: min(100%, 600px);
-      margin: auto;
-      padding: 24px 18px 50px;
-    }
+    /* Шапка */
+    header { text-align: center; padding: 22px 0 30px; }
+    h1 { font-size: 38px; font-weight: 300; letter-spacing: 12px; margin-right: -12px; }
+    header p { margin-top: 8px; font-size: 11px; letter-spacing: 3px; color: var(--muted); }
 
-    header {
-      text-align: center;
-      padding: 30px 0 35px;
-    }
-
-    .logo {
-      font-size: 38px;
-      font-weight: 300;
-      letter-spacing: 12px;
-      margin-left: 12px;
-    }
-
-    .subtitle {
-      margin-top: 12px;
-      font-size: 10px;
-      letter-spacing: 3px;
-      color: var(--muted);
-    }
-
-    .divider {
-      width: 80px;
-      height: 1px;
-      background: var(--accent);
-      margin: 24px auto 0;
-      opacity: 0.5;
-    }
-
-    .menu-nav {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 38px;
-    }
-
-    .nav-button {
+    /* Кнопки разделов */
+    nav { display: grid; gap: 8px; }
+    nav a {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 17px 18px;
-      background: linear-gradient(135deg, var(--card), var(--card2));
-      border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 16px;
+      gap: 14px;
+      min-height: 56px;
+      padding: 8px 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
       color: var(--text);
+      font-size: 15px;
+      letter-spacing: 1px;
       text-decoration: none;
-      transition: 0.25s;
     }
+    nav span { width: 28px; font-size: 22px; text-align: center; }
 
-    .nav-button:active {
-      transform: scale(0.98);
-    }
-
-    .nav-icon {
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: #0d0f11;
+    /* Разделы */
+    section { padding-top: 44px; }
+    h2 { font-size: 19px; font-weight: 400; letter-spacing: 3px; text-transform: uppercase; }
+    h3 {
+      margin: 26px 0 4px;
       color: var(--accent);
-      font-size: 21px;
-    }
-
-    .nav-title {
-      font-size: 15px;
-      letter-spacing: 1.5px;
-    }
-
-    .section {
-      padding-top: 24px;
-      margin-bottom: 42px;
-      scroll-margin-top: 10px;
-    }
-
-    .section-title {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      margin-bottom: 25px;
-      font-size: 18px;
+      font-size: 13px;
       font-weight: 400;
-      letter-spacing: 4px;
-    }
-
-    .section-icon {
-      color: var(--accent);
-      font-size: 23px;
-    }
-
-    .group {
-      margin-bottom: 30px;
-    }
-
-    .group-title {
-      color: var(--accent);
-      font-size: 11px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .item {
-      padding: 12px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.07);
-    }
-
-    .item-main {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      align-items: baseline;
-    }
-
-    .name {
-      color: var(--soft);
-      font-size: 15px;
-      font-weight: 300;
-    }
-
-    .price {
-      color: var(--text);
-      font-size: 15px;
-      white-space: nowrap;
-    }
-
-    .details {
-      margin-top: 5px;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .smoke-card {
-      background: linear-gradient(135deg, #111315, #1b1d20);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 10px;
-      border: 1px solid rgba(255,255,255,0.05);
-    }
-
-    footer {
-      margin-top: 50px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 9px;
       letter-spacing: 2px;
+      text-transform: uppercase;
     }
 
-    @media (min-width: 700px) {
-      .container {
-        padding-top: 40px;
-      }
+    /* Позиция: название, цена, под названием — объём */
+    .item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 3px 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .price { white-space: nowrap; }
+    small { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+
+    footer { margin-top: 44px; text-align: center; font-size: 12px; color: var(--muted); }
+
+    /* Кнопка «наверх»: по центру, чтобы не закрывать цены */
+    .up {
+      position: fixed;
+      left: calc(50% - 24px);
+      bottom: 16px;
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--text);
+      font-size: 22px;
+      line-height: 46px;
+      text-align: center;
+      text-decoration: none;
     }
   </style>
 </head>
 
-<body>
-
-<div class="container">
+<!--
+  КАК МЕНЯТЬ МЕНЮ
+  Одна позиция = одна строка. Скопируйте соседнюю строку и поменяйте название, цену и объём:
+  <div class="item"><span class="name">Название</span><span class="price">500 ₽</span><small>50 мл</small></div>
+  Объёма нет — уберите кусок <small>...</small>. Убрать позицию — удалите всю строку.
+-->
+<body id="top">
 
   <header>
-    <div class="logo">АУРА</div>
-    <div class="subtitle">LOUNGE • HOOKAH • BAR</div>
-    <div class="divider"></div>
+    <h1>АУРА</h1>
+    <p>LOUNGE • HOOKAH • BAR</p>
   </header>
 
-  <nav class="menu-nav">
-    <a href="#spirits" class="nav-button">
-      <div class="nav-icon">🥃</div>
-      <div class="nav-title">КРЕПКИЙ АЛКОГОЛЬ</div>
-    </a>
-
-    <a href="#wine" class="nav-button">
-      <div class="nav-icon">🍷</div>
-      <div class="nav-title">ВИНА</div>
-    </a>
-
-    <a href="#beer" class="nav-button">
-      <div class="nav-icon">🍺</div>
-      <div class="nav-title">ПИВО</div>
-    </a>
-
-    <a href="#soft" class="nav-button">
-      <div class="nav-icon">◯</div>
-      <div class="nav-title">БЕЗАЛКОГОЛЬНЫЕ НАПИТКИ</div>
-    </a>
-
-    <a href="#smoke" class="nav-button">
-      <div class="nav-icon">〰</div>
-      <div class="nav-title">ДЫМНОЕ МЕНЮ</div>
-    </a>
-
-    <a href="#snacks" class="nav-button">
-  <div class="nav-icon">🥜</div>
-  <div class="nav-title">ЗАКУСКИ</div>
-</a>
-
+  <nav>
+    <a href="#spirits"><span>🥃</span>КРЕПКИЙ АЛКОГОЛЬ</a>
+    <a href="#wine"><span>🍷</span>ВИНА</a>
+    <a href="#beer"><span>🍺</span>ПИВО</a>
+    <a href="#soft"><span>🥤</span>БЕЗАЛКОГОЛЬНЫЕ НАПИТКИ</a>
+    <a href="#smoke"><span>💨</span>ДЫМНОЕ МЕНЮ</a>
+    <a href="#snacks"><span>🥜</span>ЗАКУСКИ</a>
   </nav>
-  <section class="section" id="spirits">
 
-    <h2 class="section-title">
-      <span class="section-icon">🥃</span>
-      КРЕПКИЙ АЛКОГОЛЬ
-    </h2>
+  <section id="spirits">
+    <h2>Крепкий алкоголь</h2>
 
-    <div class="group">
-      <div class="group-title">Виски</div>
+    <h3>Виски</h3>
+    <div class="item"><span class="name">Jameson</span><span class="price">550 ₽</span><small>50 мл</small></div>
+    <div class="item"><span class="name">Ballantine's Finest</span><span class="price">600 ₽</span><small>50 мл</small></div>
+    <div class="item"><span class="name">Chivas Regal 12</span><span class="price">850 ₽</span><small>50 мл</small></div>
+    <div class="item"><span class="name">Jack Daniel's</span><span class="price">550 ₽</span><small>50 мл</small></div>
+    <div class="item"><span class="name">Maker's Mark</span><span class="price">950 ₽</span><small>50 мл</small></div>
 
-      <div class="item"><div class="item-main"><span class="name">Jameson</span><span class="price">550 ₽</span></div><div class="details">50 мл</div></div>
-      <div class="item"><div class="item-main"><span class="name">Ballantine's Finest</span><span class="price">600 ₽</span></div><div class="details">50 мл</div></div>
-      <div class="item"><div class="item-main"><span class="name">Chivas Regal 12</span><span class="price">850 ₽</span></div><div class="details">50 мл</div></div>
-      <div class="item"><div class="item-main"><span class="name">Jack Daniel's</span><span class="price">550 ₽</span></div><div class="details">50 мл</div></div>
-      <div class="item"><div class="item-main"><span class="name">Maker's Mark</span><span class="price">950 ₽</span></div><div class="details">50 мл</div></div>
-    </div>
+    <h3>Коньяк</h3>
+    <div class="item"><span class="name">Courvoisier VSOP</span><span class="price">1 000 ₽</span><small>50 мл</small></div>
+    <div class="item"><span class="name">Hennessy VSOP</span><span class="price">1 200 ₽</span><small>50 мл</small></div>
 
-    <div class="group">
-      <div class="group-title">Коньяк</div>
+    <h3>Водка</h3>
+    <div class="item"><span class="name">Beluga Noble</span><span class="price">350 ₽</span><small>50 мл</small></div>
+    <div class="item"><span class="name">Absolut Vodka</span><span class="price">350 ₽</span><small>50 мл</small></div>
+    <div class="item"><span class="name">Koskenkorva Original</span><span class="price">500 ₽</span><small>50 мл</small></div>
+    <div class="item"><span class="name">Mont Blanc</span><span class="price">550 ₽</span><small>50 мл</small></div>
 
-      <div class="item"><div class="item-main"><span class="name">Courvoisier VSOP</span><span class="price">1 000 ₽</span></div><div class="details">50 мл</div></div>
-      <div class="item"><div class="item-main"><span class="name">Hennessy VSOP</span><span class="price">1 200 ₽</span></div><div class="details">50 мл</div></div>
-    </div>
+    <h3>Ром</h3>
+    <div class="item"><span class="name">Havana Club</span><span class="price">400 ₽</span><small>50 мл</small></div>
 
-    <div class="group">
-      <div class="group-title">Водка</div>
+    <h3>Джин</h3>
+    <div class="item"><span class="name">Bombay Sapphire</span><span class="price">500 ₽</span><small>50 мл</small></div>
 
-      <div class="item"><div class="item-main"><span class="name">Beluga Noble</span><span class="price">350 ₽</span></div><div class="details">50 мл</div></div>
-      <div class="item"><div class="item-main"><span class="name">Absolut Vodka</span><span class="price">350 ₽</span></div><div class="details">50 мл</div></div>
-      <div class="item"><div class="item-main"><span class="name">Koskenkorva Original</span><span class="price">500 ₽</span></div><div class="details">50 мл</div></div>
-      <div class="item"><div class="item-main"><span class="name">Mont Blanc</span><span class="price">550 ₽</span></div><div class="details">50 мл</div></div>
-    </div>
+    <h3>Текила</h3>
+    <div class="item"><span class="name">Olmeca</span><span class="price">400 ₽</span><small>50 мл</small></div>
 
-    <div class="group">
-      <div class="group-title">Ром</div>
-
-      <div class="item"><div class="item-main"><span class="name">Havana Club</span><span class="price">400 ₽</span></div><div class="details">50 мл</div></div>
-    </div>
-<div class="group">
-  <div class="group-title">Джин</div>
-
-  <div class="item">
-    <div class="item-main">
-      <span class="name">Bombay Sapphire</span>
-      <span class="price">500 ₽</span>
-    </div>
-    <div class="details">50 мл</div>
-  </div>
-</div>
-
-<div class="group">
-  <div class="group-title">Текила</div>
-
-  <div class="item">
-    <div class="item-main">
-      <span class="name">Olmeca</span>
-      <span class="price">400 ₽</span>
-    </div>
-    <div class="details">50 мл</div>
-  </div>
-</div>
-    <div class="group">
-      <div class="group-title">Ликёры</div>
-
-      <div class="item"><div class="item-main"><span class="name">Jägermeister</span><span class="price">450 ₽</span></div><div class="details">50 мл</div></div>
-    </div>
-
+    <h3>Ликёры</h3>
+    <div class="item"><span class="name">Jägermeister</span><span class="price">450 ₽</span><small>50 мл</small></div>
   </section>
 
+  <section id="wine">
+    <h2>Вина</h2>
 
-  <section class="section" id="wine">
+    <h3>Игристые вина</h3>
+    <div class="item"><span class="name">Tosti Asti</span><span class="price">550 ₽</span><small>125 мл</small></div>
+    <div class="item"><span class="name">Tosti Prosecco</span><span class="price">550 ₽</span><small>125 мл</small></div>
+    <div class="item"><span class="name">Cantiani Riesling Brut</span><span class="price">1 800 ₽</span><small>750 мл</small></div>
 
-    <h2 class="section-title"><span class="section-icon">🍷</span>ВИНА</h2>
+    <h3>Красные вина</h3>
+    <div class="item"><span class="name">Хванчкара</span><span class="price">550 ₽</span><small>Красное полусладкое • Грузия • 125 мл</small></div>
+    <div class="item"><span class="name">Гянджа</span><span class="price">370 ₽</span><small>Красное полусладкое • Азербайджан • 125 мл</small></div>
+    <div class="item"><span class="name">Девичья Башня</span><span class="price">390 ₽</span><small>Красное полусухое • Азербайджан • 125 мл</small></div>
 
-    <div class="group">
-      <div class="group-title">Игристые вина</div>
-
-      <div class="item"><div class="item-main"><span class="name">Tosti Asti</span><span class="price">550 ₽</span></div><div class="details">125 мл</div></div>
-      <div class="item"><div class="item-main"><span class="name">Tosti Prosecco</span><span class="price">550 ₽</span></div><div class="details">125 мл</div></div>
-      <div class="item"><div class="item-main"><span class="name">Cantiani Riesling Brut</span><span class="price">1 800 ₽</span></div><div class="details">750 мл</div></div>
-    </div>
-
-    <div class="group">
-      <div class="group-title">Красные вина</div>
-
-      <div class="item"><div class="item-main"><span class="name">Хванчкара</span><span class="price">550 ₽</span></div><div class="details">Красное полусладкое • Грузия • 125 мл</div></div>
-      <div class="item"><div class="item-main"><span class="name">Гянджа</span><span class="price">370 ₽</span></div><div class="details">Красное полусладкое • Азербайджан • 125 мл</div></div>
-      <div class="item"><div class="item-main"><span class="name">Девичья Башня</span><span class="price">390 ₽</span></div><div class="details">Красное полусухое • Азербайджан • 125 мл</div></div>
-    </div>
-
-    <div class="group">
-      <div class="group-title">Белые вина</div>
-
-      <div class="item"><div class="item-main"><span class="name">Девичья Башня</span><span class="price">380 ₽</span></div><div class="details">Белое полусухое • Азербайджан • 125 мл</div></div>
-      <div class="item"><div class="item-main"><span class="name">Садыллы</span><span class="price">400 ₽</span></div><div class="details">Белое сухое • Азербайджан • 125 мл</div></div>
-    </div>
-
+    <h3>Белые вина</h3>
+    <div class="item"><span class="name">Девичья Башня</span><span class="price">380 ₽</span><small>Белое полусухое • Азербайджан • 125 мл</small></div>
+    <div class="item"><span class="name">Садыллы</span><span class="price">400 ₽</span><small>Белое сухое • Азербайджан • 125 мл</small></div>
   </section>
 
+  <section id="beer">
+    <h2>Пиво</h2>
 
-  <section class="section" id="beer">
+    <h3>Алкогольное</h3>
+    <div class="item"><span class="name">Corona Extra</span><span class="price">450 ₽</span><small>0,33 л</small></div>
+    <div class="item"><span class="name">Pilsner</span><span class="price">500 ₽</span><small>0,5 л</small></div>
+    <div class="item"><span class="name">Heineken</span><span class="price">550 ₽</span><small>0,5 л</small></div>
+    <div class="item"><span class="name">Guinness Draught</span><span class="price">600 ₽</span><small>Тёмное, стаут • 0,44 л</small></div>
 
-    <h2 class="section-title"><span class="section-icon">🍺</span>ПИВО</h2>
-
-    <div class="group">
-      <div class="group-title">Пиво</div>
-
-      <div class="item"><div class="item-main"><span class="name">Corona Extra</span><span class="price">450 ₽</span></div><div class="details">0,33 л</div></div>
-      <div class="item"><div class="item-main"><span class="name">Pilsner</span><span class="price">500 ₽</span></div><div class="details">0,5 л</div></div>
-      <div class="item"><div class="item-main"><span class="name">Heineken</span><span class="price">550 ₽</span></div><div class="details">0,5 л</div></div>
-    </div>
-
-    <div class="group">
-      <div class="group-title">Безалкогольное пиво</div>
-
-      <div class="item"><div class="item-main"><span class="name">Bakalář</span><span class="price">450 ₽</span></div><div class="details">0,5 л</div></div>
-    </div>
-
+    <h3>Безалкогольное</h3>
+    <div class="item"><span class="name">Bakalář</span><span class="price">450 ₽</span><small>0,5 л</small></div>
   </section>
 
+  <section id="soft">
+    <h2>Безалкогольные напитки</h2>
 
-  <section class="section" id="soft">
+    <h3>Соки</h3>
+    <div class="item"><span class="name">Rich Вишня</span><span class="price">200 ₽</span><small>0,2 л</small></div>
+    <div class="item"><span class="name">Rich Ананас</span><span class="price">200 ₽</span><small>0,2 л</small></div>
+    <div class="item"><span class="name">Rich Яблоко</span><span class="price">200 ₽</span><small>0,2 л</small></div>
 
-    <h2 class="section-title"><span class="section-icon">◯</span>БЕЗАЛКОГОЛЬНЫЕ НАПИТКИ</h2>
+    <h3>Газированные напитки</h3>
+    <div class="item"><span class="name">Добрый Кола</span><span class="price">250 ₽</span><small>0,25 л</small></div>
+    <div class="item"><span class="name">Добрый Кола Zero</span><span class="price">250 ₽</span><small>0,25 л</small></div>
+    <div class="item"><span class="name">Добрый Лимон-Лайм</span><span class="price">250 ₽</span><small>0,25 л</small></div>
+    <div class="item"><span class="name">Добрый Апельсин</span><span class="price">250 ₽</span><small>0,25 л</small></div>
 
-    <div class="group">
-      <div class="group-title">Соки</div>
+    <h3>Вода</h3>
+    <div class="item"><span class="name">BonAqua без газа</span><span class="price">150 ₽</span><small>0,33 л</small></div>
+    <div class="item"><span class="name">BonAqua газированная</span><span class="price">150 ₽</span><small>0,33 л</small></div>
 
-      <div class="item"><div class="item-main"><span class="name">Rich Вишня</span><span class="price">200 ₽</span></div><div class="details">0,2 л</div></div>
-      <div class="item"><div class="item-main"><span class="name">Rich Ананас</span><span class="price">200 ₽</span></div><div class="details">0,2 л</div></div>
-      <div class="item"><div class="item-main"><span class="name">Rich Яблоко</span><span class="price">200 ₽</span></div><div class="details">0,2 л</div></div>
-    </div>
-
-    <div class="group">
-      <div class="group-title">Газированные напитки</div>
-      <div class="item"><div class="item-main"><span class="name">Добрый Кола</span><span class="price">250 ₽</span></div><div class="details">0,25 л</div></div>
-      <div class="item"><div class="item-main"><span class="name">Добрый Кола Zero</span><span class="price">250 ₽</span></div><div class="details">0,25 л</div></div>
-      <div class="item"><div class="item-main"><span class="name">Добрый Лимон-Лайм</span><span class="price">250 ₽</span></div><div class="details">0,25 л</div></div>
-      <div class="item"><div class="item-main"><span class="name">Добрый Апельсин</span><span class="price">250 ₽</span></div><div class="details">0,25 л</div></div>
-    </div>
-
-    <div class="group">
-      <div class="group-title">Вода</div>
-
-      <div class="item"><div class="item-main"><span class="name">BonAqua без газа</span><span class="price">150 ₽</span></div><div class="details">0,33 л</div></div>
-      <div class="item"><div class="item-main"><span class="name">BonAqua газированная</span><span class="price">150 ₽</span></div><div class="details">0,33 л</div></div>
-    </div>
-
-    <div class="group">
-      <div class="group-title">Чай</div>
-
-      <div class="item"><div class="item-main"><span class="name">Чайник</span><span class="price">500 ₽</span></div><div class="details">0,8 л</div></div>
-      <div class="item"><div class="item-main"><span class="name">Чайник</span><span class="price">700 ₽</span></div><div class="details">1,5 л</div></div>
-    </div>
-
+    <h3>Чай</h3>
+    <div class="item"><span class="name">Чайник</span><span class="price">500 ₽</span><small>0,8 л</small></div>
+    <div class="item"><span class="name">Чайник</span><span class="price">700 ₽</span><small>1,5 л</small></div>
   </section>
 
-
-  <section class="section" id="smoke">
-
-    <h2 class="section-title"><span class="section-icon">〰</span>ДЫМНОЕ МЕНЮ</h2>
-
-    <div class="smoke-card">
-      <div class="item-main">
-        <span class="name">Classic</span>
-        <span class="price">2 000 ₽</span>
-      </div>
-    </div>
-
-    <div class="smoke-card">
-      <div class="item-main">
-        <span class="name">Hard</span>
-        <span class="price">2 500 ₽</span>
-      </div>
-    </div>
-
-    <div class="smoke-card">
-      <div class="item-main">
-        <span class="name">Cigar</span>
-        <span class="price">3 000 ₽</span>
-      </div>
-    </div>
-
-    <div class="smoke-card">
-      <div class="item-main">
-        <span class="name">Parfum</span>
-        <span class="price">3 500 ₽</span>
-      </div>
-    </div>
-
+  <section id="smoke">
+    <h2>Дымное меню</h2>
+    <div class="item"><span class="name">Classic</span><span class="price">2 000 ₽</span></div>
+    <div class="item"><span class="name">Hard</span><span class="price">2 500 ₽</span></div>
+    <div class="item"><span class="name">Cigar</span><span class="price">3 000 ₽</span></div>
+    <div class="item"><span class="name">Parfum</span><span class="price">3 500 ₽</span></div>
   </section>
-<section class="section" id="snacks">
 
-  <h2 class="section-title">
-    <span class="section-icon">🥜</span>
-    ЗАКУСКИ
-  </h2>
+  <section id="snacks">
+    <h2>Закуски</h2>
+    <div class="item"><span class="name">Орешки</span><span class="price">400 ₽</span></div>
+    <div class="item"><span class="name">Фисташки</span><span class="price">200 ₽</span></div>
+    <div class="item"><span class="name">Сухофрукты</span><span class="price">400 ₽</span></div>
+    <div class="item"><span class="name">Чипсы Lay's Краб</span><span class="price">300 ₽</span><small>70 г</small></div>
+  </section>
 
-  <div class="group">
+  <section id="damage">
+    <h2>Бой посуды</h2>
+    <div class="item"><span class="name">Бой колбы</span><span class="price">1 000–3 000 ₽</span></div>
+    <div class="item"><span class="name">Бой чаши</span><span class="price">800–2 000 ₽</span></div>
+  </section>
 
-    <div class="item">
-      <div class="item-main">
-        <span class="name">Орешки</span>
-        <span class="price">400 ₽</span>
-      </div>
-    </div>
+  <footer>Цены указаны в рублях</footer>
 
-    <div class="item">
-      <div class="item-main">
-        <span class="name">Фисташки</span>
-        <span class="price">200 ₽</span>
-      </div>
-    </div>
-
-    <div class="item">
-      <div class="item-main">
-        <span class="name">Сухофрукты</span>
-        <span class="price">400 ₽</span>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- БОЙ ПОСУДЫ -->
-  <div class="group">
-    <div class="group-title">Бой посуды</div>
-
-    <div class="item"><div class="item-main"><span class="name">Бой колбы</span><span class="price">1 000–3 000 ₽</span></div></div>
-    <div class="item"><div class="item-main"><span class="name">Бой чаши</span><span class="price">800–2 000 ₽</span></div></div>
-  </div>
-
-</section>
-  <footer>
-    AURA • LOUNGE • HOOKAH • BAR<br><br>
-    ЦЕНЫ УКАЗАНЫ В РУБЛЯХ
-  </footer>
-
-</div>
+  <a class="up" href="#top" aria-label="Наверх, к разделам">↑</a>
 
 </body>
 </html>
